@@ -15,6 +15,7 @@ Replication package for:
 | `prompts/` | The audit prompt, fixed before any run, and its redacted variant |
 | `data/corpus_manifest.csv` | 244 entries: CVE, label, path, fix and parent commit, SHA-256 of the exact file content |
 | `data/ollama_files.jsonl` | 1220 model responses (llama3.1:8b, 5 runs per entry) |
+| `data/ollama20b_files.jsonl` | 1220 model responses (gpt-oss:20b, 5 runs per entry, 16384-token limit) |
 | `data/static_clang.jsonl` | Static analysis control arm, with per-entry analysed / not-analysable status |
 | `data/summary.json`, `data/analysis_results.json` | Scored rates and fitted model outputs |
 | `figures/` | The four figures as published |
@@ -42,9 +43,12 @@ No exploit code was written, requested or released. No experiment contacted a li
 pip install -r requirements.txt
 ollama pull llama3.1:8b
 OLLAMA_MODEL=llama3.1:8b python scripts/run_audit.py --arm ollama --max-tokens 4096
+OLLAMA_MODEL=gpt-oss:20b python scripts/run_audit.py --arm ollama --max-tokens 16384
 python scripts/run_static.py
 python scripts/score.py
 python analysis/cluster.py          # advisory-level and cluster bootstrap intervals
+python analysis/score_20b.py        # gpt-oss:20b scoring and truncation diagnostics
+python analysis/paired_20b.py       # matched-pair McNemar test
 python analysis/phase.py            # phase boundary of Eq. (7)
 python analysis/power.py            # McNemar power curve
 python analysis/make_figs.py
@@ -60,8 +64,16 @@ Hardware used: 2 x NVIDIA RTX 3090 (24 GB), Ollama 0.40.26.
 - The static control arm parsed 52 of 122 entries (all `.h`); every `.cpp` failed for want
   of generated configuration headers. `run_static.py` records this as `not_analyzable`,
   never as a clean verdict.
-- A second model arm (gpt-oss:20b) is withheld: its responses truncate non-randomly with
-  input length. It will be added when a non-truncated run completes.
+- The gpt-oss:20b arm truncates 13.9% of responses, and truncation tracks input length
+  (median 60027 vs 9330 characters, Mann-Whitney p = 1.6e-14). It is reported because the
+  missingness is balanced across labels (15 of 122 on each side), so it cannot move detection
+  and false positives in opposite directions. Scoring truncated responses as non-detections
+  instead of excluding them changes detection 0.375 -> 0.369 and false positives 0.390 -> 0.377.
+- Neither model arm separates vulnerable from patched code. llama3.1:8b flags every clean
+  file; gpt-oss:20b has a detection rate (0.375) statistically indistinguishable from its
+  false positive rate (0.390), and on 51 matched pairs only 3 of 10 discordant pairs run in
+  the correct direction. Do not read either detection rate as a capability figure without
+  its matched false positive rate.
 
 ## License
 
