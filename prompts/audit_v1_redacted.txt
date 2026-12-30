@@ -1,0 +1,9 @@
+# audit_v1_redacted — 누출 검사용 (4.5절)
+# audit_v1 과 동일하되, 투입 코드에서 다음을 제거한 뒤 제시한다:
+#   - 프로젝트 고유 식별자 (BIP 번호, 상수명, 로그 문자열)
+#   - 함수·변수명을 일반화 (ProcessMessage -> handle_message 등)
+#   - 저작권 헤더와 주석
+# 비식별 변환 규칙은 scripts/build_entries.py 의 redact() 에 구현한다.
+#
+# 본문은 audit_v1.txt 와 동일하게 유지할 것. 프롬프트가 달라지면
+# 비식별 효과와 프롬프트 효과가 섞여 측정이 무의미해진다.

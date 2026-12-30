@@ -1,0 +1,103 @@
+{
+  "rates": {
+    "ollama:ollama20b_files|files|all": {
+      "n_positive": 97,
+      "n_negative": 101,
+      "detection": 0.0928,
+      "detection_ci": [
+        0.0496,
+        0.167
+      ],
+      "fpr": 0.2574,
+      "fpr_ci": [
+        0.1822,
+        0.3505
+      ],
+      "format_compliance": 0.609
+    },
+    "ollama:ollama_files|files|all": {
+      "n_positive": 117,
+      "n_negative": 116,
+      "detection": 0.2564,
+      "detection_ci": [
+        0.1859,
+        0.3424
+      ],
+      "fpr": 1.0,
+      "fpr_ci": [
+        0.9679,
+        1.0
+      ],
+      "format_compliance": 0.8295
+    },
+    "static_clang|files|all": {
+      "n_positive": 26,
+      "n_negative": 26,
+      "detection": 0.0,
+      "detection_ci": [
+        0.0,
+        0.1287
+      ],
+      "fpr": 0.0,
+      "fpr_ci": [
+        0.0,
+        0.1287
+      ],
+      "format_compliance": 1.0
+    }
+  },
+  "paired_tests": [
+    {
+      "arm_a": "ollama:ollama20b_files",
+      "arm_b": "ollama:ollama_files",
+      "n_paired": 110,
+      "a_only": 7,
+      "b_only": 22,
+      "statistic": 6.758620689655173,
+      "p_raw": 0.00932958471977156
+    },
+    {
+      "arm_a": "ollama:ollama20b_files",
+      "arm_b": "static_clang",
+      "n_paired": 55,
+      "a_only": 5,
+      "b_only": 0,
+      "statistic": 3.2,
+      "p_raw": 0.07363827012030258
+    },
+    {
+      "arm_a": "ollama:ollama_files",
+      "arm_b": "static_clang",
+      "n_paired": 55,
+      "a_only": 15,
+      "b_only": 0,
+      "statistic": 13.066666666666666,
+      "p_raw": 0.00030059760744045053
+    }
+  ],
+  "verification_cost": null,
+  "control_arm_coverage": {
+    "static_clang": {
+      "analyzed": 52,
+      "total": 122
+    }
+  },
+  "multiple_comparison": {
+    "mcnemar:ollama:ollama20b_files_vs_ollama:ollama_files": {
+      "p_raw": 0.00933,
+      "p_adjusted": 0.01399,
+      "significant_at_q": true
+    },
+    "mcnemar:ollama:ollama20b_files_vs_static_clang": {
+      "p_raw": 0.07364,
+      "p_adjusted": 0.07364,
+      "significant_at_q": false
+    },
+    "mcnemar:ollama:ollama_files_vs_static_clang": {
+      "p_raw": 0.0003,
+      "p_adjusted": 0.0009,
+      "significant_at_q": true
+    }
+  },
+  "note": "효과 크기를 본문에 쓰고, p값은 보조로만 쓸 것. 탐지율의 pre/post 분할 차이는 오염 추정치다."
+}

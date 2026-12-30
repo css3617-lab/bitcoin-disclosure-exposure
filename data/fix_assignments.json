@@ -1,0 +1,439 @@
+[
+  {
+    "cve_id": "CVE-2026-117348",
+    "title": "Node stall through duplicate orphan announcements",
+    "date": "2026-11-20",
+    "severity": "Medium",
+    "discovery_method": "llm",
+    "independent_rediscovery": [
+      "Stutxo"
+    ],
+    "fix_commits": [
+      "1bb5289d48c13637e52d2786dae95e1ee1b0c94b"
+    ],
+    "route": "window",
+    "annotator": "annotator-1",
+    "why": "권고: 중복 wtxid 를 건너뛰지 않아 inv 하나로 노드가 정체. 커밋 'process unique tx INVs only' 가 정확히 그 수정이며 창 안의 유일한 후보.",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2026-117349",
+    "title": "Slow unbounded memory growth on paused pre-BIP31 peers",
+    "date": "2026-10-28",
+    "severity": "Medium",
+    "discovery_method": "llm",
+    "independent_rediscovery": [
+      "L0rinc"
+    ],
+    "fix_commits": [
+      "5da09030f7402e90a4fd73fced576c44d05cf1d3"
+    ],
+    "route": "pr",
+    "annotator": "mechanical",
+    "why": "권고가 PR #36667 를 명시; 머지 커밋이 번호를 담고 있음",
+    "needs_second_annotator": false
+  },
+  {
+    "cve_id": "CVE-2026-117350",
+    "title": "Unbounded memory growth through TCP urgent data on non-Linux systems",
+    "date": "2026-10-28",
+    "severity": "Medium",
+    "discovery_method": "llm",
+    "independent_rediscovery": [],
+    "fix_commits": [
+      "b3526cf1520504c50c44cdbf0b7b26a61b8060c9"
+    ],
+    "route": "window",
+    "annotator": "annotator-1",
+    "why": "권고: select() 백엔드가 읽기 일시정지 중에도 예외 조건을 감시해 TCP urgent data 로 백프레셔 우회. 커밋 'sock: align exception monitoring between poll() and select() backends' 가 정확히 그 지점. 순위 1위였던 net.cpp 타임아웃 커밋은 117349 의 픽스이므로 배제.",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2026-117346",
+    "title": "Undo file overflow under extreme conditions",
+    "date": "2026-10-28",
+    "severity": "Low",
+    "discovery_method": "llm",
+    "independent_rediscovery": [
+      "L0rinc",
+      "Andrew Dorman"
+    ],
+    "fix_commits": [
+      "5c99cb67452b28a16e9e44f2825e9b3257f1e1f9",
+      "b2994bd0f5896cc32a19b3fc01a483fdb90ea330"
+    ],
+    "route": "window",
+    "annotator": "annotator-1",
+    "why": "권고: undo 파일 위치가 32비트라 4GiB 에서 랩어라운드. 수정은 64비트 저장과 Windows 64비트 파일 포지셔닝 두 커밋으로 이루어짐. 단일 커밋이 아니다.",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2025-62859",
+    "title": "Block processing stall via witness malleation",
+    "date": "2026-11-10",
+    "severity": "Medium",
+    "discovery_method": "human",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "미해소. 권고는 compact block 재구성 후 witness malleation 검사 전에 다운로드 상태를 지우는 것이 원인이라 하지만, v29.0..v30.0 창에서 malleat / cmpctblock / RemoveBlockRequest / mapBlocksInFlight 로 검색해도 해당 커밋이 잡히지 않았다. 창이 메이저 릴리스라 넓다. GitHub 에서 2025-04-28 (Eugene Siegel 보고일) 이후 net_processing PR 을 직접 훑어야 한다. 추측 할당은 코퍼스를 오염시키므로 비워 둔다.",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2025-62860",
+    "title": "Inbound Tor connections wrongly receive -whitelist permissions",
+    "date": "2026-11-10",
+    "severity": "Medium",
+    "discovery_method": "human",
+    "independent_rediscovery": [],
+    "fix_commits": [
+      "2327b2b0db084fdaefa0a8e9d666fa3a4bc90c07"
+    ],
+    "route": "window",
+    "annotator": "annotator-1",
+    "why": "권고: Tor 데몬 IP 가 -whitelist 범위에 들면 모든 인바운드 Tor 연결이 whitelist 권한을 받음. 커밋 'net: Do not apply whitelist permission to onion inbounds' 가 정확히 그 수정.",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2025-62861",
+    "title": "Block template creation halted by TRUC sibling eviction during reorg",
+    "date": "2026-11-10",
+    "severity": "High",
+    "discovery_method": "human",
+    "independent_rediscovery": [],
+    "fix_commits": [
+      "1ed00a0d39d5190d8ad88a0dd705a09b56d987aa"
+    ],
+    "route": "pr",
+    "annotator": "mechanical",
+    "why": "권고가 PR #33504 를 명시; 머지 커밋이 번호를 담고 있음",
+    "needs_second_annotator": false
+  },
+  {
+    "cve_id": "CVE-2024-52911",
+    "title": "Script Interpreter Remote Crash",
+    "date": "2026-05-05",
+    "severity": "High",
+    "discovery_method": "human",
+    "independent_rediscovery": [],
+    "fix_commits": [
+      "3867d2421ae45c9093ceb355f5373c09e6f93c5d"
+    ],
+    "route": "pr",
+    "annotator": "mechanical",
+    "why": "권고가 PR #31112 를 명시; 머지 커밋이 번호를 담고 있음",
+    "needs_second_annotator": false
+  },
+  {
+    "cve_id": "CVE-2025-46597",
+    "title": "Highly unlikely remote crash on 32-bit systems",
+    "date": "2025-10-24",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2025-46598",
+    "title": "CPU DoS from unconfirmed transaction processing",
+    "date": "2025-10-24",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2025-54604",
+    "title": "Disk filling from spoofed self connections",
+    "date": "2025-10-24",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2025-54605",
+    "title": "Disk filling from invalid blocks",
+    "date": "2025-10-24",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2024-52919",
+    "title": "Remote crash due to addr message spam (part 2)",
+    "date": "2025-04-28",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2024-52922",
+    "title": "Hindered block propagation due to stalling peers",
+    "date": "2024-11-05",
+    "severity": "Medium",
+    "discovery_method": "human",
+    "independent_rediscovery": [],
+    "fix_commits": [
+      "51c050787fd6bcd016969dd7e245818ebd110b67"
+    ],
+    "route": "pr",
+    "annotator": "mechanical",
+    "why": "권고가 PR #27626 를 명시; 머지 커밋이 번호를 담고 있음",
+    "needs_second_annotator": false
+  },
+  {
+    "cve_id": "CVE-2024-35202",
+    "title": "Remote crash via blocktxn handling",
+    "date": "2024-10-08",
+    "severity": "High",
+    "discovery_method": "human",
+    "independent_rediscovery": [],
+    "fix_commits": [
+      "837e9ed611fb9be4017e674b58fc4618d51df080"
+    ],
+    "route": "pr",
+    "annotator": "mechanical",
+    "why": "권고가 PR #26898 를 명시; 머지 커밋이 번호를 담고 있음",
+    "needs_second_annotator": false
+  },
+  {
+    "cve_id": null,
+    "title": "DoS due to inv-to-send sets growing too large",
+    "date": "2024-10-08",
+    "severity": "Medium",
+    "discovery_method": "human",
+    "independent_rediscovery": [],
+    "fix_commits": [
+      "137a98c5a22e058ed7a7997a0a4dbd75301de51e"
+    ],
+    "route": "pr",
+    "annotator": "mechanical",
+    "why": "권고가 PR #27610 를 명시; 머지 커밋이 번호를 담고 있음",
+    "needs_second_annotator": false
+  },
+  {
+    "cve_id": "CVE-2024-52921",
+    "title": "Hindered block propagation due to mutated blocks",
+    "date": "2024-10-08",
+    "severity": "Medium",
+    "discovery_method": "human",
+    "independent_rediscovery": [],
+    "fix_commits": [
+      "dbfc748d3df65918d32623cf09af55164963172f"
+    ],
+    "route": "pr",
+    "annotator": "mechanical",
+    "why": "권고가 PR #27608 를 명시; 머지 커밋이 번호를 담고 있음",
+    "needs_second_annotator": false
+  },
+  {
+    "cve_id": "CVE-2019-25220",
+    "title": "Memory DoS due to headers spam",
+    "date": "2024-09-18",
+    "severity": "High",
+    "discovery_method": "human",
+    "independent_rediscovery": [
+      "Braydon Fuller"
+    ],
+    "fix_commits": [
+      "e9035f867a36a430998e3811385958229ac79cf5"
+    ],
+    "route": "pr",
+    "annotator": "mechanical",
+    "why": "권고가 PR #25717 를 명시; 머지 커밋이 번호를 담고 있음",
+    "needs_second_annotator": false
+  },
+  {
+    "cve_id": "CVE-2024-52917",
+    "title": "Infinite loop bug in the miniupnp dependency",
+    "date": "2024-07-31",
+    "severity": "Low",
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2024-52918",
+    "title": "Crash using malicious BIP72 URI",
+    "date": "2024-07-03",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2024-52920",
+    "title": "DoS using huge GETDATA messages",
+    "date": "2024-07-03",
+    "severity": "Low",
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2024-52916",
+    "title": "Memory DoS using low-difficulty headers",
+    "date": "2024-07-03",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2024-52915",
+    "title": "Memory DoS using huge INV messages",
+    "date": "2024-07-03",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2024-52914",
+    "title": "Significant DoS due to orphan handling",
+    "date": "2024-07-03",
+    "severity": "High",
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2024-52912",
+    "title": "Netsplit due to timestamp adjustment",
+    "date": "2024-07-03",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2020-14198",
+    "title": "Unbounded banlist",
+    "date": "2024-07-03",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2024-52913",
+    "title": "Censorship due to transaction re-request handling",
+    "date": "2024-07-03",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2015-3641",
+    "title": "Receive buffer memory use",
+    "date": "2024-07-03",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2015-20111",
+    "title": "Remote code execution due to bug in miniupnpc",
+    "date": "2024-07-03",
+    "severity": "Medium",
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2017-18350",
+    "title": "SOCKS buffer overflow",
+    "date": "2019-11-08",
+    "severity": null,
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  },
+  {
+    "cve_id": "CVE-2018-17144",
+    "title": "DoS and inflation",
+    "date": "2018-09-20",
+    "severity": "Critical",
+    "discovery_method": "unspecified",
+    "independent_rediscovery": [],
+    "fix_commits": [],
+    "route": "open",
+    "annotator": null,
+    "why": "권고에 PR 번호가 없고 주석자 선택도 없음. fix_candidates.json 의 후보에서 고를 것",
+    "needs_second_annotator": true
+  }
+]

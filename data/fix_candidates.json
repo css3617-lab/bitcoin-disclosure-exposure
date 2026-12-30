@@ -1,0 +1,2079 @@
+[
+  {
+    "cve_id": "CVE-2026-117348",
+    "date": "2026-11-20",
+    "title": "Node stall through duplicate orphan announcements",
+    "affected": "29.0-29.5, 30.0-30.4, 31.0-31.2",
+    "fixed": "30.5",
+    "fixed_all": [
+      "30.5",
+      "31.3",
+      "32.1"
+    ],
+    "severity": "Medium",
+    "discovery_method": "llm",
+    "discovery_credit": "Project Loupe automated LLM scan (Spiral); validated by Gregory Sanders",
+    "independent_rediscovery": [
+      "Stutxo"
+    ],
+    "fix_pr": null,
+    "subsystem": "net_processing",
+    "window": [
+      "v30.4",
+      "v30.5"
+    ],
+    "candidates": [
+      {
+        "commit": "1bb5289d48c13637e52d2786dae95e1ee1b0c94b",
+        "subject": "net_processing: process unique tx INVs only",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2026-117349",
+    "date": "2026-10-28",
+    "title": "Slow unbounded memory growth on paused pre-BIP31 peers",
+    "affected": "backported to 29,30,31,32 branches",
+    "fixed": "29.5",
+    "fixed_all": [
+      "29.5",
+      "30.4",
+      "31.2",
+      "32.1"
+    ],
+    "severity": "Medium",
+    "discovery_method": "llm",
+    "discovery_credit": "Project Loupe automated LLM scan (Spiral); validated by Gregory Sanders",
+    "independent_rediscovery": [
+      "L0rinc"
+    ],
+    "fix_pr": 36667,
+    "subsystem": "net_processing",
+    "window": [
+      "v29.4",
+      "v29.5"
+    ],
+    "candidates": [
+      {
+        "commit": "02c76d5d5f4848e65868357eb8fdd10df1053bc7",
+        "subject": "net: enforce timeout interval for paused send peers",
+        "src_files": [
+          "src/net.cpp",
+          "src/net.h"
+        ],
+        "score": 2
+      },
+      {
+        "commit": "b2994bd0f5896cc32a19b3fc01a483fdb90ea330",
+        "subject": "flatfile: use 64-bit file positioning syscalls in Windows",
+        "src_files": [
+          "src/flatfile.cpp",
+          "src/streams.cpp",
+          "src/util/fs_helpers.cpp",
+          "src/util/fs_helpers.h"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "5c99cb67452b28a16e9e44f2825e9b3257f1e1f9",
+        "subject": "flatfile: store position as a 64 bits integer",
+        "src_files": [
+          "src/chain.h",
+          "src/flatfile.cpp",
+          "src/flatfile.h",
+          "src/interfaces/chain.h",
+          "src/streams.cpp",
+          "src/streams.h",
+          "src/util/fs_helpers.cpp",
+          "src/util/fs_helpers.h"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "b3526cf1520504c50c44cdbf0b7b26a61b8060c9",
+        "subject": "sock: align exception monitoring between poll() and select() backends",
+        "src_files": [
+          "src/util/sock.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "43f0653abc4b93214f8b52a6cca83b6b5093dcee",
+        "subject": "p2p: Assume v2transport for addresses from seeds",
+        "src_files": [
+          "src/net.cpp",
+          "src/protocol.h"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2026-117350",
+    "date": "2026-10-28",
+    "title": "Unbounded memory growth through TCP urgent data on non-Linux systems",
+    "affected": "non-Linux select() backend",
+    "fixed": "29.5",
+    "fixed_all": [
+      "29.5",
+      "30.4",
+      "31.2",
+      "32.1"
+    ],
+    "severity": "Medium",
+    "discovery_method": "llm",
+    "discovery_credit": "Project Loupe automated LLM scan (Spiral); validated by Gregory Sanders",
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net.cpp",
+    "window": [
+      "v29.4",
+      "v29.5"
+    ],
+    "candidates": [
+      {
+        "commit": "02c76d5d5f4848e65868357eb8fdd10df1053bc7",
+        "subject": "net: enforce timeout interval for paused send peers",
+        "src_files": [
+          "src/net.cpp",
+          "src/net.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "b2994bd0f5896cc32a19b3fc01a483fdb90ea330",
+        "subject": "flatfile: use 64-bit file positioning syscalls in Windows",
+        "src_files": [
+          "src/flatfile.cpp",
+          "src/streams.cpp",
+          "src/util/fs_helpers.cpp",
+          "src/util/fs_helpers.h"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "5c99cb67452b28a16e9e44f2825e9b3257f1e1f9",
+        "subject": "flatfile: store position as a 64 bits integer",
+        "src_files": [
+          "src/chain.h",
+          "src/flatfile.cpp",
+          "src/flatfile.h",
+          "src/interfaces/chain.h",
+          "src/streams.cpp",
+          "src/streams.h",
+          "src/util/fs_helpers.cpp",
+          "src/util/fs_helpers.h"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "b3526cf1520504c50c44cdbf0b7b26a61b8060c9",
+        "subject": "sock: align exception monitoring between poll() and select() backends",
+        "src_files": [
+          "src/util/sock.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "43f0653abc4b93214f8b52a6cca83b6b5093dcee",
+        "subject": "p2p: Assume v2transport for addresses from seeds",
+        "src_files": [
+          "src/net.cpp",
+          "src/protocol.h"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2026-117346",
+    "date": "2026-10-28",
+    "title": "Undo file overflow under extreme conditions",
+    "affected": "64-bit fixed; 32-bit and FAT32 remain affected",
+    "fixed": "29.5",
+    "fixed_all": [
+      "29.5",
+      "30.4",
+      "31.2",
+      "32.1"
+    ],
+    "severity": "Low",
+    "discovery_method": "llm",
+    "discovery_credit": "Project Loupe automated LLM scan (Spiral); validated by Gregory Sanders",
+    "independent_rediscovery": [
+      "L0rinc",
+      "Andrew Dorman"
+    ],
+    "fix_pr": null,
+    "subsystem": "validation",
+    "window": [
+      "v29.4",
+      "v29.5"
+    ],
+    "candidates": [
+      {
+        "commit": "b2994bd0f5896cc32a19b3fc01a483fdb90ea330",
+        "subject": "flatfile: use 64-bit file positioning syscalls in Windows",
+        "src_files": [
+          "src/flatfile.cpp",
+          "src/streams.cpp",
+          "src/util/fs_helpers.cpp",
+          "src/util/fs_helpers.h"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "5c99cb67452b28a16e9e44f2825e9b3257f1e1f9",
+        "subject": "flatfile: store position as a 64 bits integer",
+        "src_files": [
+          "src/chain.h",
+          "src/flatfile.cpp",
+          "src/flatfile.h",
+          "src/interfaces/chain.h",
+          "src/streams.cpp",
+          "src/streams.h",
+          "src/util/fs_helpers.cpp",
+          "src/util/fs_helpers.h"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "02c76d5d5f4848e65868357eb8fdd10df1053bc7",
+        "subject": "net: enforce timeout interval for paused send peers",
+        "src_files": [
+          "src/net.cpp",
+          "src/net.h"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "b3526cf1520504c50c44cdbf0b7b26a61b8060c9",
+        "subject": "sock: align exception monitoring between poll() and select() backends",
+        "src_files": [
+          "src/util/sock.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "43f0653abc4b93214f8b52a6cca83b6b5093dcee",
+        "subject": "p2p: Assume v2transport for addresses from seeds",
+        "src_files": [
+          "src/net.cpp",
+          "src/protocol.h"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2025-62859",
+    "date": "2026-11-10",
+    "title": "Block processing stall via witness malleation",
+    "affected": "before 29.2 and 30.0",
+    "fixed": "30.0",
+    "fixed_all": [
+      "30.0",
+      "29.2"
+    ],
+    "severity": "Medium",
+    "discovery_method": "human",
+    "discovery_credit": "Eugene Siegel",
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net_processing",
+    "window": [
+      "v29.5",
+      "v30.0"
+    ],
+    "candidates": [
+      {
+        "commit": "9d3e39c29c31775fd82af319d1d4dfbbd3e21bfa",
+        "subject": "Log block header in net_processing",
+        "src_files": [
+          "src/net_processing.cpp",
+          "src/validation.cpp",
+          "src/validation.h"
+        ],
+        "score": 5
+      },
+      {
+        "commit": "9a04635432183c437829339dbf10e7d702581010",
+        "subject": "scripted-diff: validation: rename mandatory errors into block errors",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "266dd0e10d08c0bfde63205db15d6c210a021b90",
+        "subject": "net_processing: drop MaybePunishNodeForTx",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "27aefac42505e9c083fa131d3d7edbec7803f3c0",
+        "subject": "validation: detect witness stripping without re-running Script checks",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "3c3548a70eedb8dcf6a4a8d605a4a12e814c7cac",
+        "subject": "validation: clarify final |= BLOCK_FAILED_VALID in InvalidateBlock",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2025-62860",
+    "date": "2026-11-10",
+    "title": "Inbound Tor connections wrongly receive -whitelist permissions",
+    "affected": "before 28.3, 29.2, 30.0",
+    "fixed": "30.0",
+    "fixed_all": [
+      "30.0",
+      "29.2",
+      "28.3"
+    ],
+    "severity": "Medium",
+    "discovery_method": "human",
+    "discovery_credit": "Martin Zumsande, Antoine Poinsot",
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net.cpp",
+    "window": [
+      "v29.5",
+      "v30.0"
+    ],
+    "candidates": [
+      {
+        "commit": "2327b2b0db084fdaefa0a8e9d666fa3a4bc90c07",
+        "subject": "net: Do not apply whitelist permission to onion inbounds",
+        "src_files": [
+          "src/net.cpp",
+          "src/net.h"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "5e585a0fc4fd68dd7b4982054b34deae2e7aeb89",
+        "subject": "net: check for empty header before calling FillBlock",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "188de70c86414b8b2ad5143f5c607b67686526ea",
+        "subject": "net: Add interrupt to pcp retry loop",
+        "src_files": [
+          "src/common/pcp.cpp",
+          "src/common/pcp.h",
+          "src/mapport.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "4f1a4cbccd784e25f7932f1d0293602ef7f3e814",
+        "subject": "net: Quiet down logging when router doesn't support natpmp/pcp",
+        "src_files": [
+          "src/common/pcp.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "88db09bafe9ec363525e5e526c5f6cdd13691447",
+        "subject": "net: handle multi-part netlink responses",
+        "src_files": [
+          "src/common/netif.cpp"
+        ],
+        "score": 3
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2025-62861",
+    "date": "2026-11-10",
+    "title": "Block template creation halted by TRUC sibling eviction during reorg",
+    "affected": "28.0-28.2, 29.0-29.1",
+    "fixed": "30.0",
+    "fixed_all": [
+      "30.0",
+      "29.2",
+      "28.3"
+    ],
+    "severity": "High",
+    "discovery_method": "human",
+    "discovery_credit": "Niklas Goegge",
+    "independent_rediscovery": [],
+    "fix_pr": 33504,
+    "subsystem": "txmempool",
+    "window": [
+      "v29.5",
+      "v30.0"
+    ],
+    "candidates": [
+      {
+        "commit": "9a04635432183c437829339dbf10e7d702581010",
+        "subject": "scripted-diff: validation: rename mandatory errors into block errors",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "524f981bb87319fdd6ff2ab4a932c4b4e31a7398",
+        "subject": "Bugfix: Miner: Don't reuse block_reserved_weight for \"block is full enough to give up\" weight delta",
+        "src_files": [
+          "src/node/miner.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "3c3548a70eedb8dcf6a4a8d605a4a12e814c7cac",
+        "subject": "validation: clarify final |= BLOCK_FAILED_VALID in InvalidateBlock",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "aac5488909f72f8c5a91ca7f12398069b7cd9ce4",
+        "subject": "validation: correctly update BlockStatus for invalid block descendants",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "c99667583dd9b57612edf4c04611cd4857250600",
+        "subject": "validation: fix traversal condition to mark BLOCK_FAILED_CHILD",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52911",
+    "date": "2026-05-05",
+    "title": "Script Interpreter Remote Crash",
+    "affected": "after 0.14.0, before 29.0",
+    "fixed": "29.0",
+    "fixed_all": [
+      "29.0"
+    ],
+    "severity": "High",
+    "discovery_method": "human",
+    "discovery_credit": "Cory Fields (MIT DCI), with PoC",
+    "independent_rediscovery": [],
+    "fix_pr": 31112,
+    "subsystem": "validation",
+    "window": [
+      "v28.4",
+      "v29.0"
+    ],
+    "candidates": [
+      {
+        "commit": "b4ac48090f259dbef567b49fa36a8bf192209710",
+        "subject": "descriptor: Use InferXOnlyPubkey for miniscript XOnly pubkey from script",
+        "src_files": [
+          "src/script/descriptor.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "ff41b9e296aba0237e068fab181523c50bf8c9d0",
+        "subject": "Drop script_pub_key arg from createNewBlock",
+        "src_files": [
+          "src/interfaces/mining.h",
+          "src/ipc/capnp/mining.capnp",
+          "src/node/interfaces.cpp",
+          "src/node/miner.cpp",
+          "src/node/miner.h",
+          "src/node/types.h",
+          "src/rpc/mining.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "7ab733ede444aee61ab52670c228eec811268c6f",
+        "subject": "rpc: rename coinbase_script to coinbase_output_script",
+        "src_files": [
+          "src/rpc/mining.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "7b267c034fdc2c8cb964a763f182ff98a75ba2ac",
+        "subject": "[validation] Add detailed txin/txout information for script error messages",
+        "src_files": [
+          "src/validation.cpp",
+          "src/validation.h"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "146a3d542683ddb89a31104f5211dfc757d1dafb",
+        "subject": "[validation] Make script error messages uniform for parallel/single validation",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2025-46597",
+    "date": "2025-10-24",
+    "title": "Highly unlikely remote crash on 32-bit systems",
+    "affected": null,
+    "fixed": "30.0",
+    "fixed_all": [
+      "30.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": null,
+    "window": [
+      "v29.5",
+      "v30.0"
+    ],
+    "candidates": [
+      {
+        "commit": "faaaddaaf8e5a63f19c4fc66aa79134987775f96",
+        "subject": "init: [gui] Avoid UB/crash in InitAndLoadChainstate",
+        "src_files": [
+          "src/init.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "2c43b6adebbfabb3c8dd82fe821ce0a5d6173b3b",
+        "subject": "init: cap -maxmempool to 500 MB on 32-bit systems",
+        "src_files": [
+          "src/node/mempool_args.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "0f602c5693ef5d0c63b1e5b7dc0990dced3655d6",
+        "subject": "wallet, migration: Fix crash on empty wallet",
+        "src_files": [
+          "src/wallet/wallet.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "9ef429b6ae65f6ad3e9ac11c2d9c0a6c52beb865",
+        "subject": "wallet: fix crash on double block disconnection",
+        "src_files": [
+          "src/wallet/wallet.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "348525258435ec84c20281a78fda4ad1b5a5565e",
+        "subject": "Mempool: Do not enforce TRUC checks on reorg",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2025-46598",
+    "date": "2025-10-24",
+    "title": "CPU DoS from unconfirmed transaction processing",
+    "affected": null,
+    "fixed": "30.0",
+    "fixed_all": [
+      "30.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "txmempool",
+    "window": [
+      "v29.5",
+      "v30.0"
+    ],
+    "candidates": [
+      {
+        "commit": "c876a892ec0b04851bea0a688d7681b6aaca4cb7",
+        "subject": "Replace GenTxid with Txid/Wtxid overloads in `txmempool`",
+        "src_files": [
+          "src/interfaces/chain.h",
+          "src/net_processing.cpp",
+          "src/node/interfaces.cpp",
+          "src/node/mempool_persist.cpp",
+          "src/node/mini_miner.cpp",
+          "src/node/txdownloadman_impl.cpp",
+          "src/policy/rbf.cpp",
+          "src/rpc/mempool.cpp",
+          "src/txmempool.cpp",
+          "src/txmempool.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "de858ce2bea83c53635dee9a49c8c273a12440dd",
+        "subject": "move-only: make GetInfo a private CTxMemPool member",
+        "src_files": [
+          "src/txmempool.cpp",
+          "src/txmempool.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "fcf92fd640eae60d1f601136a4e1c9de8ccb68b5",
+        "subject": "refactor: make CTxMemPool::GetIter strongly typed",
+        "src_files": [
+          "src/rpc/mempool.cpp",
+          "src/txmempool.cpp",
+          "src/txmempool.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "2cb473d9f2152e33bab2c3c626801deb7841aa20",
+        "subject": "rpc: Support version 3 transaction creation",
+        "src_files": [
+          "src/rpc/client.cpp",
+          "src/rpc/rawtransaction.cpp",
+          "src/rpc/rawtransaction_util.cpp",
+          "src/rpc/rawtransaction_util.h",
+          "src/rpc/util.cpp",
+          "src/wallet/coincontrol.h",
+          "src/wallet/rpc/spend.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "4c20343b4d318be62086676e0898e56221500de1",
+        "subject": "rpc: Add transaction min standard version parameter",
+        "src_files": [
+          "src/policy/policy.cpp",
+          "src/policy/policy.h"
+        ],
+        "score": 1
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2025-54604",
+    "date": "2025-10-24",
+    "title": "Disk filling from spoofed self connections",
+    "affected": null,
+    "fixed": "30.0",
+    "fixed_all": [
+      "30.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net.cpp",
+    "window": [
+      "v29.5",
+      "v30.0"
+    ],
+    "candidates": [
+      {
+        "commit": "2327b2b0db084fdaefa0a8e9d666fa3a4bc90c07",
+        "subject": "net: Do not apply whitelist permission to onion inbounds",
+        "src_files": [
+          "src/net.cpp",
+          "src/net.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "5e585a0fc4fd68dd7b4982054b34deae2e7aeb89",
+        "subject": "net: check for empty header before calling FillBlock",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "188de70c86414b8b2ad5143f5c607b67686526ea",
+        "subject": "net: Add interrupt to pcp retry loop",
+        "src_files": [
+          "src/common/pcp.cpp",
+          "src/common/pcp.h",
+          "src/mapport.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "4f1a4cbccd784e25f7932f1d0293602ef7f3e814",
+        "subject": "net: Quiet down logging when router doesn't support natpmp/pcp",
+        "src_files": [
+          "src/common/pcp.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "88db09bafe9ec363525e5e526c5f6cdd13691447",
+        "subject": "net: handle multi-part netlink responses",
+        "src_files": [
+          "src/common/netif.cpp"
+        ],
+        "score": 3
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2025-54605",
+    "date": "2025-10-24",
+    "title": "Disk filling from invalid blocks",
+    "affected": null,
+    "fixed": "30.0",
+    "fixed_all": [
+      "30.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "validation",
+    "window": [
+      "v29.5",
+      "v30.0"
+    ],
+    "candidates": [
+      {
+        "commit": "8cc3ac6c2328873e57c31f237d194c5f22b6748a",
+        "subject": "validation: Don't use IsValid() to filter for invalid blocks",
+        "src_files": [
+          "src/chain.h",
+          "src/validation.cpp"
+        ],
+        "score": 5
+      },
+      {
+        "commit": "ee673b9aa0157d94220722491f135aef23142521",
+        "subject": "validation: remove m_failed_blocks",
+        "src_files": [
+          "src/validation.cpp",
+          "src/validation.h"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "8e39f2d20d09592035ae048d0cfe955c733310d9",
+        "subject": "validation: in invalidateblock, mark children as invalid right away",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "aac5488909f72f8c5a91ca7f12398069b7cd9ce4",
+        "subject": "validation: correctly update BlockStatus for invalid block descendants",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "9a04635432183c437829339dbf10e7d702581010",
+        "subject": "scripted-diff: validation: rename mandatory errors into block errors",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 3
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52919",
+    "date": "2025-04-28",
+    "title": "Remote crash due to addr message spam (part 2)",
+    "affected": null,
+    "fixed": "29.0",
+    "fixed_all": [
+      "29.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net.cpp",
+    "window": [
+      "v28.4",
+      "v29.0"
+    ],
+    "candidates": [
+      {
+        "commit": "0c4954ac7d9676774434e5779bb5fd88e789bbb6",
+        "subject": "net_processing: Add missing use of DisconnectMsg",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "1d01ad4d73e0eaae36c31153884e3d394ebc66b7",
+        "subject": "net: add LogIP() helper, use in net_processing",
+        "src_files": [
+          "src/net.cpp",
+          "src/net.h",
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "937ef9eb408e377cde4cab4dfcd27120afdedf1b",
+        "subject": "net_processing: use CNode::DisconnectMsg helper",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "0c02d4b2bdbc7a3fc3031a63b3b16bafa669d51c",
+        "subject": "net_processing: Make MAX_HEADERS_RESULTS a PeerManager option",
+        "src_files": [
+          "src/net_processing.cpp",
+          "src/net_processing.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "bbac17608d1ad3f8af5b32efad5d573c70989361",
+        "subject": "net: Bring back log message when resetting socket",
+        "src_files": [
+          "src/net.cpp"
+        ],
+        "score": 1
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52922",
+    "date": "2024-11-05",
+    "title": "Hindered block propagation due to stalling peers",
+    "affected": "before v25.1",
+    "fixed": "25.1",
+    "fixed_all": [
+      "26.0",
+      "25.1"
+    ],
+    "severity": "Medium",
+    "discovery_method": "human",
+    "discovery_credit": "Greg Sanders",
+    "independent_rediscovery": [],
+    "fix_pr": 27626,
+    "subsystem": "net_processing",
+    "window": [
+      "v25.0",
+      "v25.1"
+    ],
+    "candidates": [
+      {
+        "commit": "d63478cb502de8345db2525f47abc1e9ef788733",
+        "subject": "wallet: Check last block and conflict height are valid in MarkConflicted",
+        "src_files": [
+          "src/wallet/wallet.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "b8ad3220a9068f10c2b3b14b40f211372aeece31",
+        "subject": "Unconditionally return when compact block status == READ_STATUS_FAILED",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "e66a5cbb56db3dffc119e110472ab1176ea3fe99",
+        "subject": "Support up to 3 parallel compact block txn fetchings",
+        "src_files": [
+          "src/net.h",
+          "src/net_processing.cpp",
+          "src/net_processing.h",
+          "src/rpc/blockchain.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "d1a93f5d41f7385af28cee3863976fd75f27415b",
+        "subject": "Only request full blocks from the peer we thought had the block in-flight",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "45a5fcb165081f38ef90944dd31c5e3107aa03dc",
+        "subject": "http: bugfix: track closed connection",
+        "src_files": [
+          "src/httpserver.cpp"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-35202",
+    "date": "2024-10-08",
+    "title": "Remote crash via blocktxn handling",
+    "affected": "before v25.0",
+    "fixed": "25.0",
+    "fixed_all": [
+      "25.0"
+    ],
+    "severity": "High",
+    "discovery_method": "human",
+    "discovery_credit": "Niklas Goegge",
+    "independent_rediscovery": [],
+    "fix_pr": 26898,
+    "subsystem": "net_processing",
+    "window": [
+      "v24.2",
+      "v25.0"
+    ],
+    "candidates": [
+      {
+        "commit": "6f8e442ba61378489a6e2e2ab5bcfbccca1a29ec",
+        "subject": "net_processing: Localise orphan_work_set handling to ProcessOrphanTx",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "7ef71e30c9bc108e29dec008490db5a0fa051629",
+        "subject": "net_processing: Boost inv trickle rate",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "b2a1e477444bfb90328b353e89967ace6ef10918",
+        "subject": "net_processing: simplify logging statement",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "c58c249a5b694c88122589fedbef4e2f13f08bb4",
+        "subject": "net_processing: indicate more work to do when orphans are ready to reconsider",
+        "src_files": [
+          "src/net_processing.cpp",
+          "src/txorphanage.cpp",
+          "src/txorphanage.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "ecb0a3e4259b81d6bb74d59a58eb65552c17d8d8",
+        "subject": "net_processing: Don't process tx after processing orphans",
+        "src_files": [
+          "src/net_processing.cpp",
+          "src/txorphanage.cpp",
+          "src/txorphanage.h"
+        ],
+        "score": 3
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": null,
+    "date": "2024-10-08",
+    "title": "DoS due to inv-to-send sets growing too large",
+    "affected": "before v25.0",
+    "fixed": "25.0",
+    "fixed_all": [
+      "25.0"
+    ],
+    "severity": "Medium",
+    "discovery_method": "human",
+    "discovery_credit": "b10c; fix by Anthony Towns",
+    "independent_rediscovery": [],
+    "fix_pr": 27610,
+    "subsystem": "net_processing",
+    "window": [
+      "v24.2",
+      "v25.0"
+    ],
+    "candidates": [
+      {
+        "commit": "7ef71e30c9bc108e29dec008490db5a0fa051629",
+        "subject": "net_processing: Boost inv trickle rate",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "b2a1e477444bfb90328b353e89967ace6ef10918",
+        "subject": "net_processing: simplify logging statement",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "c58c249a5b694c88122589fedbef4e2f13f08bb4",
+        "subject": "net_processing: indicate more work to do when orphans are ready to reconsider",
+        "src_files": [
+          "src/net_processing.cpp",
+          "src/txorphanage.cpp",
+          "src/txorphanage.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "ecb0a3e4259b81d6bb74d59a58eb65552c17d8d8",
+        "subject": "net_processing: Don't process tx after processing orphans",
+        "src_files": [
+          "src/net_processing.cpp",
+          "src/txorphanage.cpp",
+          "src/txorphanage.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "c5837757068bf8ea3e5b6fdad82f69d1deb81545",
+        "subject": "net_processing: only process orphans before messages",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52921",
+    "date": "2024-10-08",
+    "title": "Hindered block propagation due to mutated blocks",
+    "affected": "before v25.0",
+    "fixed": "25.0",
+    "fixed_all": [
+      "25.0"
+    ],
+    "severity": "Medium",
+    "discovery_method": "human",
+    "discovery_credit": "Suhas Daftuar",
+    "independent_rediscovery": [],
+    "fix_pr": 27608,
+    "subsystem": "net_processing",
+    "window": [
+      "v24.2",
+      "v25.0"
+    ],
+    "candidates": [
+      {
+        "commit": "7ef71e30c9bc108e29dec008490db5a0fa051629",
+        "subject": "net_processing: Boost inv trickle rate",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "b2a1e477444bfb90328b353e89967ace6ef10918",
+        "subject": "net_processing: simplify logging statement",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "c58c249a5b694c88122589fedbef4e2f13f08bb4",
+        "subject": "net_processing: indicate more work to do when orphans are ready to reconsider",
+        "src_files": [
+          "src/net_processing.cpp",
+          "src/txorphanage.cpp",
+          "src/txorphanage.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "ecb0a3e4259b81d6bb74d59a58eb65552c17d8d8",
+        "subject": "net_processing: Don't process tx after processing orphans",
+        "src_files": [
+          "src/net_processing.cpp",
+          "src/txorphanage.cpp",
+          "src/txorphanage.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "c5837757068bf8ea3e5b6fdad82f69d1deb81545",
+        "subject": "net_processing: only process orphans before messages",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2019-25220",
+    "date": "2024-09-18",
+    "title": "Memory DoS due to headers spam",
+    "affected": "before v24.0.1",
+    "fixed": "24.0.1",
+    "fixed_all": [
+      "24.0.1"
+    ],
+    "severity": "High",
+    "discovery_method": "human",
+    "discovery_credit": "David Jaenson",
+    "independent_rediscovery": [
+      "Braydon Fuller"
+    ],
+    "fix_pr": 25717,
+    "subsystem": "net_processing",
+    "window": [
+      "v24.0",
+      "v24.0.1"
+    ],
+    "candidates": [
+      {
+        "commit": "195f0dfd0ec7fadfbbb3d86decb3f6d96beae159",
+        "subject": "wallet: bugfix, 'CoinsResult::Erase' is erasing only one output of the set",
+        "src_files": [
+          "src/wallet/spend.cpp",
+          "src/wallet/spend.h"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "c8426706deda827231715a1e9afd2078026a5e49",
+        "subject": "[net processing] Assume that TxRelay::m_tx_inventory_to_send is empty pre-verack",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "e15b3060179f94962eff82f3ed87a1d26ef65c88",
+        "subject": "[net processing] Ensure transaction announcements are only queued for fully connected peers",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "95fded106979a523431863679107810db81ca4b3",
+        "subject": "wallet: Explicitly say migratewallet on encrypted wallets is unsupported",
+        "src_files": [
+          "src/wallet/rpc/wallet.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "7a97a56ffb22fbf8ccb143a8a7da77e8c7e77069",
+        "subject": "wallet: Avoid null pointer deref when cleaning up migratewallet",
+        "src_files": [
+          "src/wallet/wallet.cpp"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52917",
+    "date": "2024-07-31",
+    "title": "Infinite loop bug in the miniupnp dependency",
+    "affected": null,
+    "fixed": "22.0",
+    "fixed_all": [
+      "22.0"
+    ],
+    "severity": "Low",
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "dependency",
+    "window": [
+      "v0.21.2",
+      "v22.0"
+    ],
+    "candidates": [
+      {
+        "commit": "32e1424f84a30194dc5baa7108cf7d958ea0afcd",
+        "subject": "Fix build with Boost 1.77.0",
+        "src_files": [
+          "src/fs.cpp",
+          "src/wallet/test/db_tests.cpp",
+          "src/wallet/test/init_test_fixture.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "cb34a0aafe21881b45a664432ad404a3dbf2f881",
+        "subject": "qt: Handle new added plurals in bitcoin_en.ts",
+        "src_files": [
+          "src/qt/locale/bitcoin_en.ts"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "63fec7e2958cd4349d73faf854e0665e7af30965",
+        "subject": "clientversion: No suffix #if CLIENT_VERSION_IS_RELEASE",
+        "src_files": [
+          "src/clientversion.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "e86b023606193ca044f9ce20c88958d693585734",
+        "subject": "wallet: Assert that enough was selected to cover the fees",
+        "src_files": [
+          "src/wallet/spend.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "ffc81e2048bc9d3887211174b58f798b981f8c64",
+        "subject": "wallet: Use GetSelectionAmount for target value calculations",
+        "src_files": [
+          "src/wallet/coinselection.cpp"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52918",
+    "date": "2024-07-03",
+    "title": "Crash using malicious BIP72 URI",
+    "affected": null,
+    "fixed": "0.20.0",
+    "fixed_all": [
+      "0.20.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "gui",
+    "window": [
+      "v0.19.2",
+      "v0.20.0"
+    ],
+    "candidates": [
+      {
+        "commit": "5e47b19e50cf5a8de77dfe363988522cfd212c06",
+        "subject": "tests: Add harness which fuzzes EvalScript and VerifyScript using a fuzzed signature checker",
+        "src_files": [
+          "src/Makefile.test.include"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "9220a0fdd0f3dc2c8dd7cbeefac7d11106451b51",
+        "subject": "tests: Add one specialized ProcessMessage(...) fuzzing binary per message type for optimal results when using coverage-guided fuzzing",
+        "src_files": [
+          "src/Makefile.test.include"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "a652ba6293ef8d144935dc882b5f0003c987fa22",
+        "subject": "rpc/wallet: initialize nFeeRequired to avoid using garbage value on failure",
+        "src_files": [
+          "src/wallet/rpcwallet.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "f37de927442d3f024926a66c436d59e391c8696a",
+        "subject": "Implement CWallet::SignTransaction using ScriptPubKeyMan::SignTransaction",
+        "src_files": [
+          "src/wallet/wallet.cpp",
+          "src/wallet/wallet.h"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "c86bc144081f960347232546f7d22deb65d27deb",
+        "subject": "Make asmap Interpret tolerant of malicious map data",
+        "src_files": [
+          "src/util/asmap.cpp"
+        ],
+        "score": 1
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52920",
+    "date": "2024-07-03",
+    "title": "DoS using huge GETDATA messages",
+    "affected": null,
+    "fixed": "0.20.0",
+    "fixed_all": [
+      "0.20.0"
+    ],
+    "severity": "Low",
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net_processing",
+    "window": [
+      "v0.19.2",
+      "v0.20.0"
+    ],
+    "candidates": [
+      {
+        "commit": "1e73d7248a10863dc99a93f1db36d035c17f29d7",
+        "subject": "[net processing] ignore unknown INV types in GETDATA messages",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 2
+      },
+      {
+        "commit": "fb821731eb12906996bffdf4b3633d7fe47c85a7",
+        "subject": "[net processing] ignore tx GETDATA from blocks-only peers",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "fa6a00843447d53a5708ea3a629b9150cfe58be2",
+        "subject": "fuzz: Add process_messages harness",
+        "src_files": [
+          "src/Makefile.test.include",
+          "src/Makefile.test_util.include",
+          "src/net.h"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "5e47b19e50cf5a8de77dfe363988522cfd212c06",
+        "subject": "tests: Add harness which fuzzes EvalScript and VerifyScript using a fuzzed signature checker",
+        "src_files": [
+          "src/Makefile.test.include"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "9220a0fdd0f3dc2c8dd7cbeefac7d11106451b51",
+        "subject": "tests: Add one specialized ProcessMessage(...) fuzzing binary per message type for optimal results when using coverage-guided fuzzing",
+        "src_files": [
+          "src/Makefile.test.include"
+        ],
+        "score": 1
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52916",
+    "date": "2024-07-03",
+    "title": "Memory DoS using low-difficulty headers",
+    "affected": null,
+    "fixed": "0.15.0",
+    "fixed_all": [
+      "0.15.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net_processing",
+    "window": [
+      "v0.14.3",
+      "v0.15.0"
+    ],
+    "candidates": [
+      {
+        "commit": "bb81e1735575e1c00e808326735168cc9810c174",
+        "subject": "scripted-diff: stop using the gArgs wrappers",
+        "src_files": [
+          "src/bitcoin-cli.cpp",
+          "src/bitcoin-tx.cpp",
+          "src/bitcoind.cpp",
+          "src/chainparamsbase.cpp",
+          "src/dbwrapper.cpp",
+          "src/httprpc.cpp",
+          "src/httpserver.cpp",
+          "src/init.cpp",
+          "src/miner.cpp",
+          "src/net.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "85c82b50d1a84fcf82fd3e0692e81aa41470bf84",
+        "subject": "Avoid masking of difficulty adjustment errors by checkpoints",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "065039da1f83d0fe5b74d3b33be6d48e19d78d7f",
+        "subject": "[tests] Fix incorrect memory_cleanse(…) call in crypto_tests.cpp",
+        "src_files": [
+          "src/wallet/test/crypto_tests.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "095b9174645f5b855dd5946c99cea4f4ffb5a034",
+        "subject": "Avoid using sizes on non-fixed-width types to derive protocol constants.",
+        "src_files": [
+          "src/validation.cpp",
+          "src/wallet/wallet.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "4a3fc35629a2820cecd15898f112fa730e5adcec",
+        "subject": "Track keypool entries as internal vs external in memory",
+        "src_files": [
+          "src/wallet/wallet.cpp",
+          "src/wallet/wallet.h"
+        ],
+        "score": 1
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52915",
+    "date": "2024-07-03",
+    "title": "Memory DoS using huge INV messages",
+    "affected": null,
+    "fixed": "0.20.0",
+    "fixed_all": [
+      "0.20.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net_processing",
+    "window": [
+      "v0.19.2",
+      "v0.20.0"
+    ],
+    "candidates": [
+      {
+        "commit": "1e73d7248a10863dc99a93f1db36d035c17f29d7",
+        "subject": "[net processing] ignore unknown INV types in GETDATA messages",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "fa6a00843447d53a5708ea3a629b9150cfe58be2",
+        "subject": "fuzz: Add process_messages harness",
+        "src_files": [
+          "src/Makefile.test.include",
+          "src/Makefile.test_util.include",
+          "src/net.h"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "5e47b19e50cf5a8de77dfe363988522cfd212c06",
+        "subject": "tests: Add harness which fuzzes EvalScript and VerifyScript using a fuzzed signature checker",
+        "src_files": [
+          "src/Makefile.test.include"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "9220a0fdd0f3dc2c8dd7cbeefac7d11106451b51",
+        "subject": "tests: Add one specialized ProcessMessage(...) fuzzing binary per message type for optimal results when using coverage-guided fuzzing",
+        "src_files": [
+          "src/Makefile.test.include"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "a652ba6293ef8d144935dc882b5f0003c987fa22",
+        "subject": "rpc/wallet: initialize nFeeRequired to avoid using garbage value on failure",
+        "src_files": [
+          "src/wallet/rpcwallet.cpp"
+        ],
+        "score": 1
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52914",
+    "date": "2024-07-03",
+    "title": "Significant DoS due to orphan handling",
+    "affected": null,
+    "fixed": "0.18.0",
+    "fixed_all": [
+      "0.18.0"
+    ],
+    "severity": "High",
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net_processing",
+    "window": [
+      "v0.17.2",
+      "v0.18.0"
+    ],
+    "candidates": [
+      {
+        "commit": "50c56f2fcf00385dbe8f91588af3ee1a89a9d2d0",
+        "subject": "Interrupt orphan processing after every transaction",
+        "src_files": [
+          "src/net.h",
+          "src/net_processing.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "bb60121da1eb3484ecf20c5d1130d9e2f6f8f8c8",
+        "subject": "[MOVEONLY] Move processing of orphan queue to ProcessOrphanTx",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "6355214fd70ce7b44739acb8d546aaaf243f90b3",
+        "subject": "Simplify orphan processing in preparation for interruptibility",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "7257353b93e9f45e67071b0b86a0313e7a70aaaa",
+        "subject": "Select orphan transaction uniformly for eviction",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "7bad78c2c83d73b7e0518f3e1b835f0157b80ec6",
+        "subject": "Drop defunct IS_TRIVIALLY_CONSTRUCTIBLE handling from prevector.h",
+        "src_files": [
+          "src/bench/prevector.cpp",
+          "src/compat.h",
+          "src/prevector.h"
+        ],
+        "score": 1
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52912",
+    "date": "2024-07-03",
+    "title": "Netsplit due to timestamp adjustment",
+    "affected": null,
+    "fixed": "0.21.0",
+    "fixed_all": [
+      "0.21.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net.cpp",
+    "window": [
+      "v0.20.2",
+      "v0.21.0"
+    ],
+    "candidates": [
+      {
+        "commit": "b1c0f97483f01f8836e5d83e98c881e44018cde5",
+        "subject": "[doc] Add permissions to the getpeerinfo help.",
+        "src_files": [
+          "src/rpc/net.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "1fda7db64f0f30c23724f6db14f8a49d3975c716",
+        "subject": "rpc: Add missing description of vout in getrawtransaction help text",
+        "src_files": [
+          "src/rpc/rawtransaction.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "ef7a155cf06bf54fff4ff9fda9b28207fcc9adfb",
+        "subject": "qt: Align layout of checkboxes",
+        "src_files": [
+          "src/qt/forms/createwalletdialog.ui"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "8273ea3b8db1449b65cf369e541a1253c4490f45",
+        "subject": "Move signet onion seed from v2 to v3",
+        "src_files": [
+          "src/chainparams.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "1caa32e3f2a74cd5700a4afe8ecf650f9020fb5c",
+        "subject": "Improve heuristic hex transaction decoding",
+        "src_files": [
+          "src/core_read.cpp"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2020-14198",
+    "date": "2024-07-03",
+    "title": "Unbounded banlist",
+    "affected": null,
+    "fixed": "0.20.1",
+    "fixed_all": [
+      "0.20.1"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net.cpp",
+    "window": [
+      "v0.20.0",
+      "v0.20.1"
+    ],
+    "candidates": [
+      {
+        "commit": "bad9cf8f404ab70df7d3df430885430f76fea596",
+        "subject": "Increment input value sum only once per UTXO in decodepsbt",
+        "src_files": [
+          "src/rpc/rawtransaction.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "2b79ac740622218a52e2cf3ae1755dd3a8d4847a",
+        "subject": "Clean up separated ban/discourage interface",
+        "src_files": [
+          "src/addrdb.h",
+          "src/banman.cpp",
+          "src/banman.h",
+          "src/interfaces/node.cpp",
+          "src/interfaces/node.h",
+          "src/net.cpp",
+          "src/net_permissions.h",
+          "src/net_processing.cpp",
+          "src/net_processing.h",
+          "src/qt/rpcconsole.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "04773480575ac79f238ac5764247dddd0cae5051",
+        "subject": "Replace automatic bans with discouragement filter",
+        "src_files": [
+          "src/banman.cpp",
+          "src/banman.h",
+          "src/init.cpp",
+          "src/net.cpp",
+          "src/net_processing.cpp",
+          "src/netaddress.h",
+          "src/rpc/net.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "c9b49d28563487e76169c7749b309244cabc70bd",
+        "subject": "wallet: Handle concurrent wallet loading",
+        "src_files": [
+          "src/wallet/wallet.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "3228b59b1761a80bca6aa7309cb46db5acafc905",
+        "subject": "psbt: always put a non_witness_utxo and don't remove it",
+        "src_files": [
+          "src/psbt.cpp",
+          "src/psbt.h",
+          "src/wallet/test/psbt_wallet_tests.cpp",
+          "src/wallet/wallet.cpp"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2024-52913",
+    "date": "2024-07-03",
+    "title": "Censorship due to transaction re-request handling",
+    "affected": null,
+    "fixed": "0.21.0",
+    "fixed_all": [
+      "0.21.0"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net_processing",
+    "window": [
+      "v0.20.2",
+      "v0.21.0"
+    ],
+    "candidates": [
+      {
+        "commit": "242d16477df1a024c7126bad23dde39cad217eca",
+        "subject": "Change transaction request logic to use txrequest",
+        "src_files": [
+          "src/net_processing.cpp",
+          "src/net_processing.h"
+        ],
+        "score": 2
+      },
+      {
+        "commit": "1caa32e3f2a74cd5700a4afe8ecf650f9020fb5c",
+        "subject": "Improve heuristic hex transaction decoding",
+        "src_files": [
+          "src/core_read.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "989e579d07bb5031639060b717f7a0be15d10e29",
+        "subject": "qt: Make transaction notification queue wallet specific",
+        "src_files": [
+          "src/qt/transactiontablemodel.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "2c2a1445dc9d22c9d729b8301c8b3f54195bcfcf",
+        "subject": "[rpc] add snake case aliases for transaction methods",
+        "src_files": [
+          "src/wallet/rpcwallet.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "ff6b9081add3a40d53b1cc1352b57eeb46e41d45",
+        "subject": "[doc] Explain address handling logic in process messages",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 1
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2015-3641",
+    "date": "2024-07-03",
+    "title": "Receive buffer memory use",
+    "affected": null,
+    "fixed": "0.10.1",
+    "fixed_all": [
+      "0.10.1"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net.cpp",
+    "window": [
+      "v0.10.0",
+      "v0.10.1"
+    ],
+    "candidates": [
+      {
+        "commit": "2c0840631d560c5621063d163728932212e8db60",
+        "subject": "[QT] some mac specifiy cleanup (memory handling, unnecessary code)",
+        "src_files": [
+          "src/qt/bitcoingui.cpp",
+          "src/qt/macdockiconhandler.h",
+          "src/qt/macdockiconhandler.mm"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "139cd8177be4895f8b4c2befee35030bdf961326",
+        "subject": "Cap nAttempts penalty at 8 and switch to pow instead of a division loop.",
+        "src_files": [
+          "src/addrman.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "bac6fca3c91ba4c0e3c64d65c5c359b50036a2b6",
+        "subject": "Set nSequenceId when a block is fully linked",
+        "src_files": [
+          "src/main.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "323de27f4b6a9673902cb414c3b0e3879b1366e7",
+        "subject": "Initialization: setup environment before starting QT tests",
+        "src_files": [
+          "src/qt/test/test_main.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "df45564cf0ad3b591d4eb8cc2354093bcb7df14c",
+        "subject": "Initialization: set fallback locale as environment variable",
+        "src_files": [
+          "src/util.cpp"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2015-20111",
+    "date": "2024-07-03",
+    "title": "Remote code execution due to bug in miniupnpc",
+    "affected": null,
+    "fixed": "0.11.1",
+    "fixed_all": [
+      "0.11.1"
+    ],
+    "severity": "Medium",
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "dependency",
+    "window": [
+      "v0.11.0",
+      "v0.11.1"
+    ],
+    "candidates": [
+      {
+        "commit": "21c406eda0e936d8575715068b050ff9124e6b2e",
+        "subject": "add support for miniupnpc api version 14",
+        "src_files": [
+          "src/net.cpp"
+        ],
+        "score": 1
+      },
+      {
+        "commit": "e7bcc4aac3a1a2b62d53c0261e803786123477a8",
+        "subject": "Bump minrelaytxfee default",
+        "src_files": [
+          "src/main.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "36f14bf2e770220a3878da45722352553eb665cc",
+        "subject": "In (strCommand == \"tx\"), return if AlreadyHave()",
+        "src_files": [
+          "src/main.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "5094a81d3b920283333623b49ac382d0b545642e",
+        "subject": "Move recentRejects initialization to top of InitBlockIndex",
+        "src_files": [
+          "src/main.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "ec9b6c33e813021948c53356173e313b43b03c13",
+        "subject": "Keep track of recently rejected transactions",
+        "src_files": [
+          "src/main.cpp"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2017-18350",
+    "date": "2019-11-08",
+    "title": "SOCKS buffer overflow",
+    "affected": null,
+    "fixed": "0.15.1",
+    "fixed_all": [
+      "0.15.1"
+    ],
+    "severity": null,
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "net.cpp",
+    "window": [
+      "v0.15.0",
+      "v0.15.1"
+    ],
+    "candidates": [
+      {
+        "commit": "27e861a9b394857b0005347962ced92ac65e5dac",
+        "subject": "net: Improve and document SOCKS code",
+        "src_files": [
+          "src/netbase.cpp"
+        ],
+        "score": 4
+      },
+      {
+        "commit": "49bf090185ad7f6aa4d86bae8aeedfcaf396771c",
+        "subject": "net: Allow connecting to extra outbound peers",
+        "src_files": [
+          "src/net.cpp",
+          "src/net.h"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "ec8dedff4683220cb30b69df7f987546536565ab",
+        "subject": "net: Add missing lock in ProcessHeadersMessage(...)",
+        "src_files": [
+          "src/net_processing.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "0a5477c7e30667f4dc864b69975a8da5f63ca71e",
+        "subject": "net: stop both net/net_processing before destroying them",
+        "src_files": [
+          "src/init.cpp"
+        ],
+        "score": 3
+      },
+      {
+        "commit": "b4136f21cfbbeb043ce46ffa1bf5f353838bfbea",
+        "subject": "net: drop unused connman param",
+        "src_files": [
+          "src/net.cpp",
+          "src/net.h",
+          "src/net_processing.cpp",
+          "src/net_processing.h"
+        ],
+        "score": 3
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  },
+  {
+    "cve_id": "CVE-2018-17144",
+    "date": "2018-09-20",
+    "title": "DoS and inflation",
+    "affected": null,
+    "fixed": "0.16.3",
+    "fixed_all": [
+      "0.16.3",
+      "0.17.0rc4"
+    ],
+    "severity": "Critical",
+    "discovery_method": "unspecified",
+    "discovery_credit": null,
+    "independent_rediscovery": [],
+    "fix_pr": null,
+    "subsystem": "validation",
+    "window": [
+      "v0.16.2",
+      "v0.16.3"
+    ],
+    "candidates": [
+      {
+        "commit": "d1dee205473140aca34180e5de8b9bbe17c2207d",
+        "subject": "Fix crash bug with duplicate inputs within a transaction",
+        "src_files": [
+          "src/validation.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "11b9dbb439a15ed275cba673fdc743c612ea374f",
+        "subject": "-prune option -help output aligned with code",
+        "src_files": [
+          "src/init.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "1cdbea7f742fa128062009ea8ca22383bceacd1e",
+        "subject": "bitcoinconsensus: invalid flags should be set to bitcoinconsensus_error type, add test cases covering bitcoinconsensus error codes",
+        "src_files": [
+          "src/script/bitcoinconsensus.cpp"
+        ],
+        "score": 0
+      },
+      {
+        "commit": "1825e37075aa7885930cb48c5452ba3e8952b78a",
+        "subject": "Error on missing amount in signrawtransaction*",
+        "src_files": [
+          "src/rpc/rawtransaction.cpp"
+        ],
+        "score": 0
+      }
+    ],
+    "note": "사람이 1건을 확정할 것"
+  }
+]

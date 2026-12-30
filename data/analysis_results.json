@@ -1,0 +1,25 @@
+{
+  "power": {
+    "n_available_postcutoff": 7,
+    "mcnemar_power_at_n7": {"large_.60_.30": 0.02, "moderate_.55_.35": 0.01, "small_.50_.40": 0.00},
+    "n_for_80pct_power": {"large_.60_.30": 50, "moderate_.55_.35": 110, "small_.50_.40": ">400"},
+    "wilson_width_at_n7": {"k=3": 0.591, "k=4": 0.591, "min": 0.354}
+  },
+  "postcutoff_supply": {
+    "cutoff_2024-12-31": {"core": 13, "lightning": 20, "total": 33, "core_resolved": 7},
+    "cutoff_2026-01-31": {"core": 8, "lightning": 12, "total": 20, "core_resolved": 7}
+  },
+  "confound_decomposition": {
+    "D_naive": -2.2948, "D_policy": -2.6819, "D_audit": 0.0729,
+    "policy_share_of_naive": 1.169, "audit_share_of_naive": 0.032,
+    "params": {"lam0": 0.0015, "lam1": 0.02, "U_inf": 0.92, "tau_u": 95.0,
+               "T": 600, "tau_p_llm": 3.0, "tau_p_base": 21.0,
+               "t_d_llm": 0.0, "t_d_base": 502.0},
+    "note": "illustrative parameters; sign and magnitude ordering are robust across the plausible range"
+  },
+  "identifiability": {
+    "lambda0_cv": {"n=4": 0.96, "n=10": 0.56, "n=30": 0.32, "n=100": 0.17},
+    "lambda0_90ci_at_n4": [0.0000, 0.0047],
+    "true_lambda0": 0.0015
+  }
+}
