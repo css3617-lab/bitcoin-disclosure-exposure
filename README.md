@@ -1,5 +1,7 @@
 # Rediscovery–Upgrade Trade-off in Bitcoin Core Disclosure Policy
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25815592.svg)](https://doi.org/10.5281/zenodo.25815592)
+
 Replication package for:
 
 > Cho S, Kong J. *A Competing-Hazard Model of the Rediscovery–Upgrade Trade-off in
@@ -74,6 +76,15 @@ Hardware used: 2 x NVIDIA RTX 3090 (24 GB), Ollama 0.40.26.
   false positive rate (0.390), and on 51 matched pairs only 3 of 10 discordant pairs run in
   the correct direction. Do not read either detection rate as a capability figure without
   its matched false positive rate.
+
+## Citation
+
+Cite the concept DOI, which always resolves to the newest version:
+
+```
+Cho S, Kong J. Rediscovery-upgrade trade-off in Bitcoin Core disclosure policy:
+replication package. Zenodo; 2026. doi:10.5281/zenodo.25815592
+```
 
 ## License
 
