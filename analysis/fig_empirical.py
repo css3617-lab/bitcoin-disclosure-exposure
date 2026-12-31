@@ -38,7 +38,7 @@ def boot(g,reps=20000,seed=20261230):
 
 pos,neg=collect("data/raw/ollama_files.jsonl")
 
-fig,ax=plt.subplots(1,3,figsize=(11.4,3.3))
+fig,ax=plt.subplots(3,1,figsize=(5.0,6.6))
 
 # (a) 집계 단위에 따른 구간 폭
 tp=sum(sum(v) for v in pos.values()); n=sum(len(v) for v in pos.values())

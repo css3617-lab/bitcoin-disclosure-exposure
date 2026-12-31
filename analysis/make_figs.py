@@ -14,7 +14,7 @@ plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,
                      "axes.spines.top":False,"axes.spines.right":False})
 BLUE, RED, GREY = "#0072B2", "#D55E00", "#5E5E5E"
 
-fig, ax = plt.subplots(1, 3, figsize=(11.6, 3.35))
+fig, ax = plt.subplots(3, 1, figsize=(5.0, 6.6))
 
 # --- (a) 검정력 ---
 def mcnemar_power(n, pa, pb, rho=0.3, sims=2500):

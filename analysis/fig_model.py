@@ -37,7 +37,7 @@ def crit_l0(ts, tf, td, tp, l1, Ui=0.92, T=1200.0):
         return np.nan
 
 
-fig, ax = plt.subplots(1, 3, figsize=(10.5, 3.0))
+fig, ax = plt.subplots(3, 1, figsize=(5.0, 6.6))
 
 # (a) 무차원 붕괴: 모든 시간눈금을 함께 늘리면 a* 가 f 하나로 결정된다
 FS = np.linspace(0.06, 0.75, 18)          # f = tau_fast / tau_slow
