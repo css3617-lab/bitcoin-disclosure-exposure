@@ -23,6 +23,8 @@ Replication package for:
 | `figures/` | The four figures as published |
 | `data/verification_results.json` | Audit effect from Eq. (10): precision by prevalence, break-even, random-tagger baseline |
 | `data/sensitivity_results.json` | Critical rediscovery hazard across the nominal-parameter ranges |
+| `data/simulate_results.json` | 200k-node discrete-event validation and the detection-lagged coupling sweep |
+| `data/operating_point_results.json` | Measured ROC (AUC 0.503) and the exposure-optimal threshold family |
 
 ## What this does not contain
 
@@ -56,6 +58,8 @@ python analysis/paired_20b.py       # matched-pair McNemar test
 python analysis/phase.py            # phase boundary of Eq. (7)
 python analysis/verification.py     # triage-cost term, prevalence sweep, random baseline
 python analysis/sensitivity.py      # one-at-a-time sensitivity of the boundary
+python analysis/simulate.py         # discrete-event validation and coupled-upgrade run (4 cores)
+python analysis/operating_point.py  # ROC, exposure-optimal vs F1-optimal threshold
 python analysis/power.py            # McNemar power curve
 python analysis/make_figs.py
 ```
