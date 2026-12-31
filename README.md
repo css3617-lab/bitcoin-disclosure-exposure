@@ -22,6 +22,7 @@ Replication package for:
 | `data/summary.json`, `data/analysis_results.json` | Scored rates and fitted model outputs |
 | `figures/` | The five figures as published |
 | `data/verification_results.json` | Audit effect from Eq. (10): precision by prevalence, break-even, random-tagger baseline |
+| `data/decision_results.json` | Probability that early disclosure reduces exposure, swept over the true hazard |
 | `data/sensitivity_results.json` | Critical rediscovery hazard across the nominal-parameter ranges |
 | `data/simulate_results.json` | 200k-node discrete-event validation and the detection-lagged coupling sweep |
 | `data/operating_point_results.json` | Measured ROC (AUC 0.503) and the exposure-optimal threshold family |
@@ -67,6 +68,7 @@ python analysis/dimensionless.py    # scale law and the six dimensionless groups
 python analysis/global_sa.py 4096   # solver convergence and Sobol indices with bootstrap CIs
 python analysis/audit_uncertainty.py # cost-parameter sweep and measurement-uncertainty propagation
 python analysis/fig_model.py        # Figure 5: collapse, prevalence sweep, operating-point cost
+python analysis/decision.py         # P(early disclosure helps) under joint uncertainty
 python analysis/power.py            # McNemar power curve
 python analysis/make_figs.py
 ```
