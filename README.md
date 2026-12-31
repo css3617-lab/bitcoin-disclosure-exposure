@@ -26,7 +26,8 @@ Replication package for:
 | `data/simulate_results.json` | 200k-node discrete-event validation and the detection-lagged coupling sweep |
 | `data/operating_point_results.json` | Measured ROC (AUC 0.503) and the exposure-optimal threshold family |
 | `data/dimensionless_results.json` | Numerical confirmation of the scale law and of the boundary collapse |
-| `data/global_sa_results.json` | Solver convergence study and Sobol first/total-order indices |
+| `data/global_sa_results.json` | Solver convergence study and Sobol indices with bootstrap intervals |
+| `data/audit_uncertainty_results.json` | Triage-cost parameter sweep and the propagated gap against a random tagger |
 
 ## What this does not contain
 
@@ -63,7 +64,8 @@ python analysis/sensitivity.py      # one-at-a-time sensitivity of the boundary
 python analysis/simulate.py         # discrete-event validation and coupled-upgrade run (4 cores)
 python analysis/operating_point.py  # ROC, exposure-optimal vs F1-optimal threshold
 python analysis/dimensionless.py    # scale law and the six dimensionless groups
-python analysis/global_sa.py 256    # solver convergence and Sobol indices
+python analysis/global_sa.py 4096   # solver convergence and Sobol indices with bootstrap CIs
+python analysis/audit_uncertainty.py # cost-parameter sweep and measurement-uncertainty propagation
 python analysis/power.py            # McNemar power curve
 python analysis/make_figs.py
 ```
@@ -86,6 +88,11 @@ Hardware used: 2 x NVIDIA RTX 3090 (24 GB), Ollama 0.40.26.
 - The four nominal model parameters are assumed, not fitted. `analysis/sensitivity.py` sweeps
   every one of them; the post-advisory adoption time and the adoption ceiling move the boundary
   most, and the identifiability conclusion does not survive parts of their ranges.
+- The gap between the 20B arm and a random tagger with the same flag rate is -0.63 node-days
+  with a 95% interval of [-8.49, +6.56] once the measured rates are resampled by advisory.
+  Read that as indistinguishable, not as worse than chance.
+- A Sobol run at a base sample of 256 returned a negative first-order index, which is
+  estimator noise. Use 4096 or above; the shipped results do.
 - Neither model arm separates vulnerable from patched code. llama3.1:8b flags every clean
   file; gpt-oss:20b has a detection rate (0.375) statistically indistinguishable from its
   false positive rate (0.390), and on 51 matched pairs only 3 of 10 discordant pairs run in

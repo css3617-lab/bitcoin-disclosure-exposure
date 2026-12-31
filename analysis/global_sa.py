@@ -58,14 +58,31 @@ def sobol(n, seed=20261231):
     yB = np.array([a_star(r) for r in B])
     S1, ST = {}, {}
     varY = np.nanvar(np.concatenate([yA, yB]))
+    boot = rng_boot = np.random.default_rng(777)
     for i, nm in enumerate(NAMES):
         AB = A.copy()
         AB[:, i] = B[:, i]
         yAB = np.array([a_star(r) for r in AB])
         m = np.isfinite(yA) & np.isfinite(yB) & np.isfinite(yAB)
-        S1[nm] = float(np.mean(yB[m] * (yAB[m] - yA[m])) / varY)
-        ST[nm] = float(np.mean((yA[m] - yAB[m]) ** 2) / (2 * varY))
-        print(f"  {nm:>4}  S1={S1[nm]:+.3f}  ST={ST[nm]:+.3f}", flush=True)
+        a_, b_, ab_ = yA[m], yB[m], yAB[m]
+        s1 = float(np.mean(b_ * (ab_ - a_)) / varY)
+        st = float(np.mean((a_ - ab_) ** 2) / (2 * varY))
+        # 표본을 복원추출해 지수의 구간을 낸다
+        d1, dT = [], []
+        nn = len(a_)
+        for _ in range(2000):
+            k = rng_boot.integers(0, nn, nn)
+            v = np.nanvar(np.concatenate([a_[k], b_[k]]))
+            if v <= 0:
+                continue
+            d1.append(np.mean(b_[k] * (ab_[k] - a_[k])) / v)
+            dT.append(np.mean((a_[k] - ab_[k]) ** 2) / (2 * v))
+        lo1, hi1 = np.percentile(d1, [2.5, 97.5])
+        loT, hiT = np.percentile(dT, [2.5, 97.5])
+        S1[nm] = dict(est=s1, lo=float(lo1), hi=float(hi1))
+        ST[nm] = dict(est=st, lo=float(loT), hi=float(hiT))
+        print(f"  {nm:>4}  S1={s1:+.3f} [{lo1:+.3f}, {hi1:+.3f}]   "
+              f"ST={st:+.3f} [{loT:+.3f}, {hiT:+.3f}]", flush=True)
     return S1, ST, float(varY), float(np.nanmean(np.concatenate([yA, yB])))
 
 
@@ -90,7 +107,7 @@ if __name__ == "__main__":
     S1, ST, var, mean = sobol(n)
     print("-" * 62)
     print(f"  a* 평균 {mean:.4f}  분산 {var:.4e}")
-    print(f"  1차 합계 {sum(S1.values()):.3f}  "
+    print(f"  1차 합계 {sum(v['est'] for v in S1.values()):.3f}  "
           f"(1 에 못 미치는 몫이 상호작용)")
     json.dump(dict(convergence=conv, S1=S1, ST=ST, var=var, mean=mean,
                    names=NAMES, bounds=BOUNDS.tolist(), n=n),
