@@ -21,6 +21,8 @@ Replication package for:
 | `data/static_clang.jsonl` | Static analysis control arm, with per-entry analysed / not-analysable status |
 | `data/summary.json`, `data/analysis_results.json` | Scored rates and fitted model outputs |
 | `figures/` | The four figures as published |
+| `data/verification_results.json` | Audit effect from Eq. (10): precision by prevalence, break-even, random-tagger baseline |
+| `data/sensitivity_results.json` | Critical rediscovery hazard across the nominal-parameter ranges |
 
 ## What this does not contain
 
@@ -52,6 +54,8 @@ python analysis/cluster.py          # advisory-level and cluster bootstrap inter
 python analysis/score_20b.py        # gpt-oss:20b scoring and truncation diagnostics
 python analysis/paired_20b.py       # matched-pair McNemar test
 python analysis/phase.py            # phase boundary of Eq. (7)
+python analysis/verification.py     # triage-cost term, prevalence sweep, random baseline
+python analysis/sensitivity.py      # one-at-a-time sensitivity of the boundary
 python analysis/power.py            # McNemar power curve
 python analysis/make_figs.py
 ```
@@ -71,6 +75,9 @@ Hardware used: 2 x NVIDIA RTX 3090 (24 GB), Ollama 0.40.26.
   missingness is balanced across labels (15 of 122 on each side), so it cannot move detection
   and false positives in opposite directions. Scoring truncated responses as non-detections
   instead of excluding them changes detection 0.375 -> 0.369 and false positives 0.390 -> 0.377.
+- The four nominal model parameters are assumed, not fitted. `analysis/sensitivity.py` sweeps
+  every one of them; the post-advisory adoption time and the adoption ceiling move the boundary
+  most, and the identifiability conclusion does not survive parts of their ranges.
 - Neither model arm separates vulnerable from patched code. llama3.1:8b flags every clean
   file; gpt-oss:20b has a detection rate (0.375) statistically indistinguishable from its
   false positive rate (0.390), and on 51 matched pairs only 3 of 10 discordant pairs run in
