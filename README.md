@@ -25,6 +25,8 @@ Replication package for:
 | `data/sensitivity_results.json` | Critical rediscovery hazard across the nominal-parameter ranges |
 | `data/simulate_results.json` | 200k-node discrete-event validation and the detection-lagged coupling sweep |
 | `data/operating_point_results.json` | Measured ROC (AUC 0.503) and the exposure-optimal threshold family |
+| `data/dimensionless_results.json` | Numerical confirmation of the scale law and of the boundary collapse |
+| `data/global_sa_results.json` | Solver convergence study and Sobol first/total-order indices |
 
 ## What this does not contain
 
@@ -60,6 +62,8 @@ python analysis/verification.py     # triage-cost term, prevalence sweep, random
 python analysis/sensitivity.py      # one-at-a-time sensitivity of the boundary
 python analysis/simulate.py         # discrete-event validation and coupled-upgrade run (4 cores)
 python analysis/operating_point.py  # ROC, exposure-optimal vs F1-optimal threshold
+python analysis/dimensionless.py    # scale law and the six dimensionless groups
+python analysis/global_sa.py 256    # solver convergence and Sobol indices
 python analysis/power.py            # McNemar power curve
 python analysis/make_figs.py
 ```
