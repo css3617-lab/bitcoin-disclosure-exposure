@@ -5,6 +5,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from palette import BLUE, ORANGE, GREEN, VERM, PURPLE, GREY
 from scipy.integrate import quad
 from scipy.optimize import brentq
 
@@ -40,9 +41,9 @@ fig, ax = plt.subplots(1, 3, figsize=(10.5, 3.0))
 
 # (a) 무차원 붕괴: 모든 시간눈금을 함께 늘리면 a* 가 f 하나로 결정된다
 FS = np.linspace(0.06, 0.75, 18)          # f = tau_fast / tau_slow
-for ts0, mk, col, lab in ((90.0, "o", "k", r"$\tau_{slow}$=90 d"),
-                          (120.0, "s", "0.45", r"$\tau_{slow}$=120 d"),
-                          (240.0, "^", "0.72", r"$\tau_{slow}$=240 d")):
+for ts0, mk, col, lab in ((90.0, "o", BLUE, r"$\tau_{slow}$=90 d"),
+                          (120.0, "s", ORANGE, r"$\tau_{slow}$=120 d"),
+                          (240.0, "^", GREEN, r"$\tau_{slow}$=240 d")):
     k = ts0 / 120.0                       # 모든 시간눈금을 같은 배수로
     astar = []
     for f in FS:
@@ -62,10 +63,10 @@ sw = v["sweep"]
 q = [r["prevalence"] for r in sw]
 ax[1].axhline(0, color="0.6", lw=0.7)
 ax[1].plot(q, [r["llama3.1:8b"] for r in sw], "o-", ms=3, lw=1,
-           color="k", label="llama3.1:8b")
+           color=BLUE, label="llama3.1:8b")
 ax[1].plot(q, [r["gpt-oss:20b"] for r in sw], "s-", ms=3, lw=1,
-           color="0.45", label="gpt-oss:20b")
-ax[1].plot(q, [r["random"] for r in sw], "--", lw=1, color="0.7",
+           color=VERM, label="gpt-oss:20b")
+ax[1].plot(q, [r["random"] for r in sw], "--", lw=1, color=GREY,
            label="random, same flag rate")
 ax[1].set_xscale("log")
 ax[1].invert_xaxis()
@@ -78,20 +79,20 @@ ax[1].legend(frameon=False, loc="lower right")
 o = json.load(open("operating_point_results.json"))
 gen = o["generalised"]
 auc = [g["auc"] for g in gen]
-for qq, mk, col in (("0.5", "o-", "0.72"), ("0.084", "s-", "0.45"),
-                    ("0.02", "^-", "k")):
+for qq, mk, col in (("0.5", "o-", GREEN), ("0.084", "s-", ORANGE),
+                    ("0.02", "^-", VERM)):
     ax[2].plot(auc, [g["loss"][qq] for g in gen], mk, ms=3, lw=1,
                color=col, label=f"$q$={qq}")
 ax[2].set_xlabel("detector quality (AUC)")
 ax[2].set_ylabel("exposure forgone (node-days)")
 ax[2].set_title("(c) cost of the F1-optimal threshold")
 ax[2].legend(frameon=False)
-ax[2].axvspan(0.64, 0.86, color="0.9", zorder=0)
+ax[2].axvspan(0.64, 0.86, color=BLUE, alpha=0.10, zorder=0)
 ax[2].text(0.75, ax[2].get_ylim()[1] * 0.92, "current\nmodels",
            ha="center", fontsize=6.5)
 
 for a in ax:
     a.spines[["top", "right"]].set_visible(False)
 fig.tight_layout()
-fig.savefig("figure5.png", dpi=300)
-print("figure5.png written")
+fig.savefig("figure6.png", dpi=300)
+print("figure6.png written")

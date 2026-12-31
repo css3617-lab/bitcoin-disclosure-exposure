@@ -31,7 +31,7 @@ star=np.array(star)
 plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,
                      "axes.spines.top":False,"axes.spines.right":False})
 fig,ax=plt.subplots(figsize=(6.1,4.0))
-BLUE,RED="#2f6fb5","#b5452f"
+BLUE,RED="#0072B2","#D55E00"
 
 ok=~np.isnan(star)
 ax.plot(lam[ok],star[ok],color=BLUE,lw=2.0,zorder=5)

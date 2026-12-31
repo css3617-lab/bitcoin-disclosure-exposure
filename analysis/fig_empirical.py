@@ -7,7 +7,7 @@ from statsmodels.stats.proportion import proportion_confint as wilson
 
 plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,
                      "axes.spines.top":False,"axes.spines.right":False})
-BLUE,RED,GREY="#2f6fb5","#b5452f","#777777"
+BLUE,RED,GREY="#0072B2","#D55E00","#5E5E5E"
 
 ent={e["id"]:e for e in json.load(open("data/entries.json"))}
 def adv(i): return i.split("|")[0]
@@ -46,7 +46,7 @@ it=(tp/n,*wilson(tp,n,method="wilson"))
 ah=[any(v) for v in pos.values()]; k=sum(ah)
 ad=(k/len(ah),*wilson(k,len(ah),method="wilson"))
 cb=boot(pos)
-labs=["item level\n(n = %d files)"%n,"cluster bootstrap\n(12 advisories)","advisory level\n(n = 12)"]
+labs=["item level\n(n = %d scored files)"%n,"cluster bootstrap\n(12 advisories)","advisory level\n(n = 12)"]
 vals=[it,cb,ad]; cols=[GREY,BLUE,RED]
 for i,((p,lo,hi),c) in enumerate(zip(vals,cols)):
     ax[0].errorbar(p,i,xerr=[[max(0,p-lo)],[max(0,hi-p)]],fmt="o",color=c,

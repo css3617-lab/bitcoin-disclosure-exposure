@@ -12,7 +12,7 @@ from statsmodels.stats.proportion import proportion_confint
 rng = np.random.default_rng(20261229)
 plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,
                      "axes.spines.top":False,"axes.spines.right":False})
-BLUE, RED, GREY = "#2f6fb5", "#b5452f", "#777777"
+BLUE, RED, GREY = "#0072B2", "#D55E00", "#5E5E5E"
 
 fig, ax = plt.subplots(1, 3, figsize=(11.6, 3.35))
 
@@ -41,7 +41,7 @@ ax[0].annotate('available\npost-cutoff\nn = 7', xy=(7,0.02), xytext=(62,0.30),
                arrowprops=dict(arrowstyle='->', color=RED, lw=0.8))
 ax[0].set_xlabel('Paired post-cutoff entries'); ax[0].set_ylabel('Power (McNemar, α = 0.05)')
 ax[0].set_ylim(0,1.02); ax[0].legend(fontsize=7, frameon=False, loc='lower right')
-ax[0].set_title('(a) H1 is not testable at the available n', fontsize=9.5, loc='left')
+ax[0].set_title('(a) The post-cutoff comparison is not testable at the available n', fontsize=9.5, loc='left')
 
 # --- (b) 교락 분해 ---
 def P(t,l0,l1,td): return 1-np.exp(-(l0*t+l1*max(0.,t-td)))
