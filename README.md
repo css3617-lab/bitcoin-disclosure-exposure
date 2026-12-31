@@ -20,7 +20,7 @@ Replication package for:
 | `data/ollama20b_files.jsonl` | 1220 model responses (gpt-oss:20b, 5 runs per entry, 16384-token limit) |
 | `data/static_clang.jsonl` | Static analysis control arm, with per-entry analysed / not-analysable status |
 | `data/summary.json`, `data/analysis_results.json` | Scored rates and fitted model outputs |
-| `figures/` | The four figures as published |
+| `figures/` | The five figures as published |
 | `data/verification_results.json` | Audit effect from Eq. (10): precision by prevalence, break-even, random-tagger baseline |
 | `data/sensitivity_results.json` | Critical rediscovery hazard across the nominal-parameter ranges |
 | `data/simulate_results.json` | 200k-node discrete-event validation and the detection-lagged coupling sweep |
@@ -66,6 +66,7 @@ python analysis/operating_point.py  # ROC, exposure-optimal vs F1-optimal thresh
 python analysis/dimensionless.py    # scale law and the six dimensionless groups
 python analysis/global_sa.py 4096   # solver convergence and Sobol indices with bootstrap CIs
 python analysis/audit_uncertainty.py # cost-parameter sweep and measurement-uncertainty propagation
+python analysis/fig_model.py        # Figure 5: collapse, prevalence sweep, operating-point cost
 python analysis/power.py            # McNemar power curve
 python analysis/make_figs.py
 ```
